@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Building Operations Designation — Official Transcript</title>
+  <link rel="icon" href="./media/mebodclr.png">
+  <style>
+    body { font-family: "Manrope", "Segoe UI", Arial, sans-serif; margin: 28px; color: #2d2d2d; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #444; padding-bottom: 14px; margin-bottom: 20px; }
+    .hdr img { max-height: 64px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 26px; font-size: 13.5px; }
+    th, td { border: 1px solid #c0c4c8; padding: 8px 10px; text-align: left; }
+    th { background: #f1f3f5; }
+    .no-print { margin-bottom: 16px; display: flex; gap: 10px; }
+    .btn { background: #444; color: #fff; border: none; padding: 7px 14px; border-radius: 5px; cursor: pointer; }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <button class="btn" onclick="window.print()">Print Transcript</button>
+    <button class="btn" style="background:#6c757d" onclick="window.close()">Close</button>
+  </div>
+  <div id="root"></div>
+  <script src="./bod_data.js"></script>
+  <script src="./bod_store.js"></script>
+  <script>
+    (function () {
+      const showDetails = new URLSearchParams(window.location.search).get('showDetails') !== 'false';
+      const st = BODStore.loadState();
+      const certs = BODStore.getCertificates().filter(c => c.unlocked);
+      const courses = BODStore.getCourses().filter(c => c.status !== 'Not Started');
+      const now = new Date().toLocaleString('en-CA', { dateStyle: 'full', timeStyle: 'short' });
+      document.getElementById('root').innerHTML = `
+        <div class="hdr">
+          <div>
+            <h2 style="margin:0 0 4px;">Building Operations Designation — Learner Transcript</h2>
+            <div><strong>Learner:</strong> ${st.user.firstName} ${st.user.lastName} (Badge ID: ${st.user.badgeId} · Role: ${st.user.role} · Province: ${st.user.province})</div>
+            <div style="font-size:13px;color:#666;">Generated: ${now}</div>
+          </div>
+          <img src="./media/BOD_MEC_Logo_3.png" alt="BOD Logo">
+        </div>
+        <h3>Certification History</h3>
+        <table>
+          <thead><tr><th>Certificate</th><th>Status</th><th>Modules Completed</th><th>Progress</th><th>Points</th></tr></thead>
+          <tbody>
+            ${certs.map(c => `<tr><td>${c.title}</td><td>${c.status}</td><td>${c.completedModules} / ${c.totalModules}</td><td>${c.progressPct}%</td><td>${c.pointsAwarded} / ${c.points}</td></tr>`).join('')}
+          </tbody>
+        </table>
+        ${showDetails ? `
+        <h3>Course &amp; Module History</h3>
+        <table>
+          <thead><tr><th>Certificate</th><th>Module</th><th>Status</th><th>Best Quiz Score</th><th>Total Time</th><th>Last Updated</th></tr></thead>
+          <tbody>
+            ${courses.length ? courses.map(c => `<tr><td>${c.certTitle}</td><td>${c.title}</td><td>${c.status}</td><td>${c.score !== null ? c.score + '%' : '—'}</td><td>${c.totalTime}</td><td>${c.lastUpdated ? new Date(c.lastUpdated).toLocaleString('en-CA') : '—'}</td></tr>`).join('') : '<tr><td colspan="6">No modules started yet.</td></tr>'}
+          </tbody>
+        </table>` : ''}
+      `;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BOD Program — Official Certificate of Completion</title>
+  <link rel="icon" href="./media/mebodclr.png">
+  <style>
+    body { font-family: "Manrope", "Segoe UI", Arial, sans-serif; background: #e9ecef; margin: 0; padding: 24px; color: #2d2d2d; }
+    .toolbar { max-width: 920px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; }
+    .cert-sheet {
+      max-width: 920px; margin: 0 auto; background: #ffffff; padding: 48px 56px;
+      border: 10px double #1e3a5f; box-shadow: 0 8px 28px rgba(0,0,0,0.12); text-align: center;
+    }
+    .logo { max-height: 82px; margin-bottom: 18px; }
+    .eyebrow { letter-spacing: 3px; text-transform: uppercase; font-size: 13px; color: #0077C8; font-weight: 700; }
+    h1 { font-family: "Outfit", Georgia, serif; font-size: 36px; margin: 10px 0 6px; color: #1e3a5f; }
+    .recipient { font-size: 30px; font-weight: 700; color: #2d2d2d; border-bottom: 2px solid #c0c4c8; display: inline-block; padding: 4px 36px 8px; margin: 16px 0; }
+    .cert-name { font-size: 24px; font-weight: 700; color: #0077C8; margin: 12px 0; }
+    .meta { display: flex; justify-content: space-around; margin-top: 38px; padding-top: 20px; border-top: 1px solid #dee2e6; font-size: 14px; }
+    .btn { background: #444444; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer; font-size: 14px; }
+    @media print { body { background: #fff; padding: 0; } .toolbar { display: none; } .cert-sheet { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn" onclick="window.close()">Close Window</button>
+    <button class="btn" style="background:#0077C8" onclick="window.print()">Print / Save PDF</button>
+  </div>
+  <div class="cert-sheet" id="certRoot"></div>
+  <script src="./bod_data.js"></script>
+  <script src="./bod_store.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const certId = Number(params.get('certId') || 1050);
+      const courseId = params.get('courseId') ? Number(params.get('courseId')) : null;
+      const st = BODStore.loadState();
+      const certs = BODStore.getCertificates();
+      const cert = certs.find(c => c.id === certId) || certs[0];
+      const courses = BODStore.getCourses();
+      const course = courseId ? courses.find(c => c.courseId === courseId) : null;
+      const title = course ? `${course.certTitle} — ${course.title}` : cert.title;
+      const dateStr = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('certRoot').innerHTML = `
+        <img src="./media/BOD_MEC_Logo_3.png" alt="BOD MEC Real Learning" class="logo">
+        <div class="eyebrow">Building Operations Designation (BOD) Program</div>
+        <h1>Certificate of Achievement</h1>
+        <p>This certifies that</p>
+        <div class="recipient">${st.user.firstName} ${st.user.lastName}</div>
+        <p>has successfully satisfied the assessment and curriculum requirements for</p>
+        <div class="cert-name">${title}</div>
+        <p style="max-width:640px;margin:12px auto;color:#555;font-size:15px;">
+          Developed and delivered in partnership with Canadian commercial real estate subject matter experts,
+          the Property Management Institute of Canada, and MEC Real Learning Inc.
+        </p>
+        <div class="meta">
+          <div><strong>Badge ID:</strong> ${st.user.badgeId}</div>
+          <div><strong>Jurisdiction:</strong> ${st.user.province}, Canada</div>
+          <div><strong>Date Issued:</strong> ${dateStr}</div>
+        </div>
+      `;
+    })();
+  </script>
+</body>
+</html>

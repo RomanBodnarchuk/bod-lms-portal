@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building Operations Designation (BOD) Program — Performance Center</title>
+  <link rel="icon" href="./media/mebodclr.png">
+  <link rel="stylesheet" href="./vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="./vendor/main5.css">
+  <link rel="stylesheet" href="./vendor/brand_overrides.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="appRoot"></div>
+
+  <!-- Reusable Bootstrap Modal Host -->
+  <div id="modalOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.52);z-index:1000;align-items:center;justify-content:center;padding:18px;">
+    <div id="modalCard" style="background:#ffffff;border-radius:10px;max-width:740px;width:100%;max-height:88dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,0.28);">
+      <div style="background:#444444;color:#ffffff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;">
+        <h5 id="modalTitle" style="margin:0;font-size:17px;color:#ffffff;">Modal</h5>
+        <button id="modalCloseX" style="background:transparent;border:none;color:#ffffff;font-size:19px;cursor:pointer;">✕</button>
+      </div>
+      <div id="modalBody" style="padding:20px;overflow-y:auto;flex:1;"></div>
+    </div>
+  </div>
+
+  <!-- Inline Docked Course Player Overlay (Fallback when popups are blocked or user prefers in-tab full-screen) -->
+  <div id="inlinePlayerDock" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1200;padding:14px;">
+    <div style="width:100%;height:100%;background:#4D4D4D;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;">
+      <iframe id="inlinePlayerFrame" src="about:blank" style="width:100%;flex:1;border:none;"></iframe>
+    </div>
+  </div>
+
+  <script src="./bod_data.js"></script>
+  <script src="./auth.js"></script>
+  <script src="./bod_store.js"></script>
+  <script src="./portal.js"></script>
+</body>
+</html>

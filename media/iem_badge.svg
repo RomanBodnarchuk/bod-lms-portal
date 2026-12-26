@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#0f233d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4AA8D8"/>
+      <stop offset="100%" stop-color="#0077C8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="20" fill="#f4f6f8"/>
+  <g transform="translate(200,192) rotate(45)">
+    <rect x="-118" y="-118" width="236" height="236" rx="18" fill="url(#bg)" stroke="url(#accent)" stroke-width="10"/>
+    <rect x="-102" y="-102" width="204" height="204" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+  </g>
+  <!-- Building + Wrench Maintenance Icon -->
+  <g fill="#ffffff" transform="translate(152,82)">
+    <rect x="18" y="14" width="60" height="72" rx="4" fill="none" stroke="#4AA8D8" stroke-width="4"/>
+    <rect x="28" y="26" width="12" height="12" fill="#ffffff"/>
+    <rect x="56" y="26" width="12" height="12" fill="#ffffff"/>
+    <rect x="28" y="46" width="12" height="12" fill="#ffffff"/>
+    <rect x="56" y="46" width="12" height="12" fill="#ffffff"/>
+    <rect x="41" y="66" width="14" height="20" fill="#4AA8D8"/>
+  </g>
+  <text x="200" y="206" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="21" fill="#ffffff">INTERIOR &amp; EXTERIOR</text>
+  <text x="200" y="232" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="22" fill="#4AA8D8">MAINTENANCE</text>
+  <text x="200" y="256" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="13" letter-spacing="2" fill="#dbe7f3">CERTIFICATE</text>
+  <rect x="128" y="346" width="144" height="28" rx="14" fill="#2d2d2d"/>
+  <text x="200" y="365" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5" fill="#ffffff">BOD PROGRAM</text>
+</svg>

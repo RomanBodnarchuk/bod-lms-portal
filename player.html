@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOD Program — Course &amp; Quiz Player (SCORM 1.2)</title>
+  <link rel="icon" href="./media/mebodclr.png">
+  <link rel="stylesheet" href="./vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="./vendor/main5.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: #4D4D4D;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #333333;
+      overflow: hidden;
+    }
+    .cp-top-strip {
+      background: #3b3b3b;
+      color: #f1f3f5;
+      padding: 6px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2b2b2b;
+      flex-shrink: 0;
+    }
+    .cp-workspace {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      padding: 10px 12px 6px;
+      gap: 10px;
+    }
+    /* Authentic Left TOC Sidebar (~268px white) */
+    .cp-toc {
+      width: 272px;
+      background: #ffffff;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+    .cp-toc.collapsed { display: none; }
+    .cp-toc-head {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid #d0d5dd;
+      background: #f8f9fa;
+    }
+    .cp-toc-cert { font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: #0077C8; letter-spacing: 0.4px; }
+    .cp-toc-mod { font-family: "Outfit", sans-serif; font-size: 15px; font-weight: 700; color: #2d2d2d; margin-top: 2px; line-height: 1.25; }
+    .cp-toc-colhdr {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 14px; background: #e9ecef; font-size: 12px; font-weight: 700; color: #444;
+      border-bottom: 1px solid #d0d5dd;
+    }
+    .cp-toc-list {
+      flex: 1;
+      overflow-y: auto;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .cp-toc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-bottom: 1px solid #eef0f2;
+      cursor: pointer;
+      color: #333333;
+      transition: background 0.12s;
+    }
+    .cp-toc-item:hover { background: #f1f7fb; }
+    .cp-toc-item.active {
+      background: #4AA8D8;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .cp-toc-check {
+      width: 17px; height: 17px; border-radius: 3px;
+      border: 1px solid #adb5bd; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; flex-shrink: 0; background: #fff; color: #2b8a3e; font-weight: 700;
+    }
+    .cp-toc-item.active .cp-toc-check { border-color: #ffffff; }
+    .cp-toc-timer {
+      padding: 8px 14px;
+      background: #f8f9fa;
+      border-top: 1px solid #d0d5dd;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #444444;
+      display: flex;
+      justify-content: space-between;
+    }
+    /* Crisp Vector 16:9 Slide Stage */
+    .cp-stage-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border-radius: 4px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.3);
+    }
+    .cp-stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 36px 32px;
+      position: relative;
+    }
+    /* Closed Caption Docked Translucent Bar */
+    .cp-cc-bar {
+      background: rgba(34, 34, 34, 0.92);
+      color: #ffffff;
+      padding: 10px 40px 10px 20px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      text-align: center;
+      position: relative;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      flex-shrink: 0;
+    }
+    .cp-cc-bar.hidden { display: none; }
+    .cp-cc-close {
+      position: absolute; right: 10px; top: 8px;
+      background: transparent; border: 1px solid rgba(255,255,255,0.4);
+      color: #fff; font-size: 11px; border-radius: 3px; padding: 1px 6px; cursor: pointer;
+    }
+    /* Bottom Charcoal Playbar */
+    .cp-playbar {
+      background: #3b3b3b;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+      border-top: 1px solid #2a2a2a;
+      flex-wrap: wrap;
+    }
+    .cp-ctrl-btn {
+      background: #ffffff;
+      color: #2d2d2d;
+      border: 1px solid #adb5bd;
+      border-radius: 4px;
+      min-width: 38px;
+      height: 34px;
+      padding: 0 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.12s, transform 0.08s;
+    }
+    .cp-ctrl-btn:hover { background: #e7f3fa; border-color: #4AA8D8; }
+    .cp-ctrl-btn.active-toggle { background: #4AA8D8; color: #ffffff; border-color: #4AA8D8; }
+    .cp-ctrl-btn.exit-btn { background: #d9534f; color: #ffffff; border-color: #c9302c; }
+
+    /* Slide Components */
+    .cp-slide-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #0077C8; margin-bottom: 4px; }
+    .cp-slide-title { font-family: "Outfit", sans-serif; font-size: 26px; font-weight: 700; color: #2d2d2d; margin: 0 0 14px; border-bottom: 3px solid #4AA8D8; padding-bottom: 8px; }
+    .cp-tos-list { list-style: none; padding: 0; margin: 0 0 18px; }
+    .cp-tos-list li {
+      position: relative; padding: 8px 12px 8px 28px; margin-bottom: 8px;
+      background: #f8fafc; border-left: 4px solid #4AA8D8; border-radius: 0 6px 6px 0;
+      font-weight: 600; color: #2d2d2d; font-size: 15px;
+    }
+    .cp-tos-list li::before {
+      content: "▸"; position: absolute; left: 10px; top: 8px; color: #0077C8; font-weight: 700;
+    }
+    .cp-boundary-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px;
+    }
+    .cp-boundary-card {
+      border-radius: 8px; padding: 12px 14px; font-size: 13.5px; border: 1px solid #dee2e6;
+    }
+    .cp-boundary-card.cando { background: #eefaf2; border-color: #b2e2c2; }
+    .cp-boundary-card.cannot { background: #fdf2f2; border-color: #f1b8b8; }
+    .cp-boundary-card.oversight { background: #eef6fc; border-color: #b6d9f2; }
+
+    /* Interactive Step-by-Step Explorer (5-StepbyStep2.jpg style) */
+    .cp-stepper {
+      display: grid; grid-template-columns: 230px 1fr; gap: 16px;
+      border: 2px solid #4AA8D8; border-radius: 8px; padding: 14px; margin-top: 16px; background: #fbfdff;
+    }
+    .cp-step-btn {
+      display: block; width: 100%; text-align: left; padding: 8px 12px; margin-bottom: 6px;
+      border: 1px solid #cbd5e1; border-radius: 5px; background: #ffffff; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .cp-step-btn.active { background: #4AA8D8; color: #ffffff; border-color: #0077C8; }
+
+    /* Quiz Banner (#4AA8D8 sky-blue stem strip from 8-Quiz.jpg) */
+    .cp-quiz-banner {
+      background: #4AA8D8; color: #ffffff; padding: 16px 20px; border-radius: 6px;
+      font-size: 17px; font-weight: 600; margin-bottom: 18px;
+    }
+    .cp-option-row {
+      display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px; margin-bottom: 10px;
+      border: 1px solid #c0c4c8; border-radius: 6px; cursor: pointer; background: #ffffff; transition: background 0.12s;
+    }
+    .cp-option-row:hover { background: #f1f8fc; border-color: #4AA8D8; }
+    .cp-option-row.selected { background: #e3f3fc; border-color: #0077C8; font-weight: 600; }
+    .cp-retry-strip {
+      background: #fff3cd; border: 2px solid #fdcb54; color: #664d03;
+      padding: 12px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; margin-top: 12px;
+    }
+    @media (max-width: 860px) {
+      .cp-toc { position: absolute; z-index: 30; height: calc(100% - 95px); }
+      .cp-stepper { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cp-top-strip">
+    <div>
+      <strong id="topCertName">Building Operations Designation</strong>
+      <span id="topScormBadge" style="margin-left:10px;background:#38c566;color:#fff;padding:1px 8px;border-radius:10px;font-size:11px;">SCORM 1.2 Connected</span>
+    </div>
+    <div id="topSlideCounter">Slide 1 / 1</div>
+  </div>
+
+  <div class="cp-workspace">
+    <aside class="cp-toc" id="tocPanel">
+      <div class="cp-toc-head">
+        <div class="cp-toc-cert" id="tocCertTitle">Certificate</div>
+        <div class="cp-toc-mod" id="tocModTitle">Module</div>
+      </div>
+      <div class="cp-toc-colhdr">
+        <span>Slide Title</span>
+        <span title="Completion Status">✓</span>
+      </div>
+      <ul class="cp-toc-list" id="tocList"></ul>
+      <div class="cp-toc-timer">
+        <span id="tocTimerText">00:00 / 30:00 Minutes</span>
+        <span id="tocScoreBadge"></span>
+      </div>
+    </aside>
+
+    <main class="cp-stage-wrap">
+      <div class="cp-stage" id="slideStage"></div>
+      <div class="cp-cc-bar" id="ccBar">
+        <span id="ccText"></span>
+        <button class="cp-cc-close" id="ccCloseBtn" title="Hide Closed Captions">x</button>
+      </div>
+    </main>
+  </div>
+
+  <footer class="cp-playbar">
+    <button class="cp-ctrl-btn" id="btnToggleToc" title="Toggle Table of Contents">☰ TOC</button>
+    <button class="cp-ctrl-btn" id="btnReplay" title="Replay Slide">↺ Replay</button>
+    <button class="cp-ctrl-btn" id="btnPrev" title="Previous Slide">◀ Back</button>
+    <button class="cp-ctrl-btn" id="btnPlayPause" title="Play / Pause Voice-Over">▶ Play VO</button>
+    <button class="cp-ctrl-btn" id="btnNext" title="Next Slide">Next ▶</button>
+    <button class="cp-ctrl-btn" id="btnMute" title="Mute / Unmute Audio">🔊 Audio</button>
+    <button class="cp-ctrl-btn active-toggle" id="btnCC" title="Toggle Closed Captions (C)">CC</button>
+    <button class="cp-ctrl-btn" id="btnGlossary" title="BOD Editorial &amp; Work Boundary Reference">📖 Reference</button>
+    <button class="cp-ctrl-btn exit-btn" id="btnExit" title="Save Bookmark &amp; Exit Module">✕ Exit</button>
+  </footer>
+
+  <!-- Reference Drawer Modal -->
+  <div id="glossaryOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:50;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#fff;max-width:680px;width:100%;max-height:82dvh;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;">
+      <div style="background:#444;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-family:Outfit,sans-serif;font-size:17px;">BOD Common Terminology &amp; Requirement Rules</strong>
+        <button onclick="document.getElementById('glossaryOverlay').style.display='none'" style="background:transparent;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+      <div style="padding:18px;overflow-y:auto;font-size:14px;line-height:1.55;">
+        <p><strong>Modal Requirement Verbs (BOD Editorial Handbook):</strong></p>
+        <ul>
+          <li><strong>Must:</strong> Mandatory legal, regulatory, code, or organizational requirement.</li>
+          <li><strong>Should:</strong> Recommended industry practice.</li>
+          <li><strong>May:</strong> Permitted option or arrangement depending on building circumstances.</li>
+        </ul>
+        <p><strong>Core Role Boundaries:</strong></p>
+        <ul>
+          <li><strong>Building Owner:</strong> Holds authority over major investment, use, and long-term asset decisions.</li>
+          <li><strong>Property Management:</strong> Oversees leases, budgets, tenant relations, and contract administration.</li>
+          <li><strong>Building Operations:</strong> Executes day-to-day operation, visual inspections, minor in-boundary upkeep, CMMS documentation, and six-step contractor oversight (including immediate stop-work authority for unsafe conditions).</li>
+          <li><strong>Qualified Professionals:</strong> External personnel holding required licences, certifications, training, insurance, and authorization to perform regulated or specialized work.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="./bod_data.js"></script>
+  <script src="./bod_store.js"></script>
+  <script src="./player.js"></script>
+</body>
+</html>
