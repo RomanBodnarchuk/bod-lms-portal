@@ -80,8 +80,7 @@
         'cnervick@mediaedge.ca', 'chuck.nervick', 'chuck nervick', 'chuckn', 'chuck'
       ],
       hashes: [
-        'd8bf1adfed949432a3de07e33a4420ed861e1eb59b0f895337201ff650196793',
-        '4074aa31ca190f817ae79502509f88f6db9c69dbca22aca2f4ed54c219ca0410'
+        '2d07b02e94c7de6c3565b615384238f50b1926918f64066416466adc90856ae1'
       ],
       tokenHash: 'eff282745432356c67f0399ba6ce585d9f8fe1cea06668732eff3bf514a65d5f',
       profile: {
@@ -105,8 +104,7 @@
         'kbrown@mediaedge.ca', 'kevin.brown', 'kevin brown', 'kevinb', 'kevin'
       ],
       hashes: [
-        'd8bf1adfed949432a3de07e33a4420ed861e1eb59b0f895337201ff650196793',
-        '969b5349450425c9762f6e8d76321dd7134279cb7782654a43da9e6f13eb8005'
+        'ed085868379fffd5a1bdb4d4ec5891fb9b1114a3f3f41bcc0dc2d49381398697'
       ],
       tokenHash: '4eb7715552a7db4ff5e4c20d259e301f03453e978b0f447af9c1e393b41aee42',
       profile: {
@@ -130,8 +128,7 @@
         'roman.bodnarchuk', 'roman bodnarchuk', 'roman'
       ],
       hashes: [
-        'd8bf1adfed949432a3de07e33a4420ed861e1eb59b0f895337201ff650196793',
-        '68a45e36b0cdd337a6ba2b198278dc6aaa50c38b33c2fc8be89fe42350354a21'
+        '05adedd34cab3f39babdf86b021b343d58b8eb9a6845bd10ff466d5dc2b766c2'
       ],
       tokenHash: 'e2a78828c633efc70c15d077ac5d7e018c68a940642cc8681ce74e643b3cb11e',
       profile: {
