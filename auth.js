@@ -79,7 +79,10 @@
         'chuckn@mediaedge.ca', 'chuck@mediaedge.ca', 'chuck.nervick@mediaedge.ca',
         'cnervick@mediaedge.ca', 'chuck.nervick', 'chuck nervick', 'chuckn', 'chuck'
       ],
-      hash: 'd8bf1adfed949432a3de07e33a4420ed861e1eb59b0f895337201ff650196793',
+      hashes: [
+        'd8bf1adfed949432a3de07e33a4420ed861e1eb59b0f895337201ff650196793',
+        '4074aa31ca190f817ae79502509f88f6db9c69dbca22aca2f4ed54c219ca0410'
+      ],
       tokenHash: 'eff282745432356c67f0399ba6ce585d9f8fe1cea06668732eff3bf514a65d5f',
       profile: {
         firstName: 'Chuck',
@@ -101,7 +104,10 @@
         'kevinb@mediaedge.ca', 'kevin@mediaedge.ca', 'kevin.brown@mediaedge.ca',
         'kbrown@mediaedge.ca', 'kevin.brown', 'kevin brown', 'kevinb', 'kevin'
       ],
-      hash: 'd8bf1adfed949432a3de07e33a4420ed861e1eb59b0f895337201ff650196793',
+      hashes: [
+        'd8bf1adfed949432a3de07e33a4420ed861e1eb59b0f895337201ff650196793',
+        '969b5349450425c9762f6e8d76321dd7134279cb7782654a43da9e6f13eb8005'
+      ],
       tokenHash: '4eb7715552a7db4ff5e4c20d259e301f03453e978b0f447af9c1e393b41aee42',
       profile: {
         firstName: 'Kevin',
@@ -123,7 +129,10 @@
         'roman@wisdomtwin.ai', 'roman@n5r.com', 'roman@n5r.ai',
         'roman.bodnarchuk', 'roman bodnarchuk', 'roman'
       ],
-      hash: 'd8bf1adfed949432a3de07e33a4420ed861e1eb59b0f895337201ff650196793',
+      hashes: [
+        'd8bf1adfed949432a3de07e33a4420ed861e1eb59b0f895337201ff650196793',
+        '68a45e36b0cdd337a6ba2b198278dc6aaa50c38b33c2fc8be89fe42350354a21'
+      ],
       tokenHash: 'e2a78828c633efc70c15d077ac5d7e018c68a940642cc8681ce74e643b3cb11e',
       profile: {
         firstName: 'Roman',
@@ -195,7 +204,8 @@
       return { ok: false, error: 'Unrecognized User Name. Please use your assigned MediaEdge email address (e.g., chuckn@mediaedge.ca or kevinb@mediaedge.ca).' };
     }
     const digest = sha256(SALT + p);
-    if (digest === acct.hash) {
+    const validHashes = Array.isArray(acct.hashes) ? acct.hashes : (acct.hash ? [acct.hash] : []);
+    if (validHashes.includes(digest)) {
       return { ok: true, account: acct };
     }
     return { ok: false, error: 'Incorrect password or access code. Click the eye icon to verify, or use your 1-click Permanent Access Link.' };
